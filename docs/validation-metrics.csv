@@ -1,0 +1,5 @@
+model,accuracy,balanced_accuracy,macro_f1
+majority,0.810591,0.500000,0.447694
+naive_bayes,0.810591,0.500000,0.447694
+logistic_regression,0.815682,0.513441,0.475135
+linear_svm,0.866599,0.680810,0.721339
