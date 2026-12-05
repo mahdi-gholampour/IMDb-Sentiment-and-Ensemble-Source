@@ -24,6 +24,18 @@ python src/evaluate.py data/reviews.csv --mode baseline
 python -m unittest discover -s src -p "test_*.py" -v
 ```
 
+## Prepare independently authorized input
+
+Keep any authorized review corpus under `data/`, which is ignored by Git. Export review text to the `comments` column and ratings to `rate`. For numeric ratings, the original preparation script applies the historical threshold of 5:
+
+```bash
+python src/prepare_reviews.py data/raw-reviews.csv data/reviews.csv
+python src/evaluate.py data/reviews.csv --mode baseline
+python src/evaluate.py data/reviews.csv --mode ensemble
+```
+
+If your independent corpus already has positive/negative labels, place them directly in `rate` and skip the numeric preparation script. For the Stanford dataset, obtain the data from its official project page under the applicable terms. Its `pos` and `neg` directories supply these labels. Keep the provider's original partition if reporting its benchmark results. This repository's evaluator creates its own validation split. Do not copy raw reviews or provider archives into this repository.
+
 ## Historical validation results - December 3, 2026 (prior evaluator)
 
 Recovered cleaned review corpus: 4,910 unique normalized texts, 3,928 training and 982 validation rows (796 positive, 186 negative). The two projects share a dataset and a maintained evaluation implementation.
@@ -49,7 +61,7 @@ The shared evaluator now removes feature-equivalent texts (including punctuation
 
 ## Limitations
 
-These are single-split validation results, not an independent test benchmark. The rating threshold is inherited from the original project; movie-level leakage, near-duplicate leakage, label validity, cross-domain robustness and real-world sentiment accuracy have not been established. The smoke test uses synthetic reviews, not the real validation corpus. No production service is claimed. Keep research materials private pending the applicable review of third-party data and publication rights.
+These are single-split validation results, not an independent test benchmark. The rating threshold is inherited from the original project; movie-level leakage, near-duplicate leakage, label validity, cross-domain robustness and real-world sentiment accuracy have not been established. The smoke test uses synthetic reviews, not the real validation corpus. No production service is claimed. The archived third-party review texts and source archives remain outside this public source release.
 
 ## Local verification shortcut
 
